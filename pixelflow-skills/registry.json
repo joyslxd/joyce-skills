@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "source": "gitee",
+  "skills": [
+    { "name": "borgrise-image", "path": "borgrise-image", "version": "1.0.0" },
+    { "name": "borgrise-video", "path": "borgrise-video", "version": "1.0.0" },
+    { "name": "borgrise-video-analysis", "path": "borgrise-video-analysis", "version": "1.0.0" },
+    { "name": "borgrise-ecommerce", "path": "borgrise-ecommerce", "version": "1.0.0" }
+  ]
+}

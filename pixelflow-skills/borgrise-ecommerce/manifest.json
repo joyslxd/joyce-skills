@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": "borgrise-ecommerce",
+  "version": "1.0.0",
+  "domain": "ecommerce",
+  "layer": "orchestration",
+  "mutexGroup": "ecommerce-facade",
+  "cli": { "preferred": true, "range": ">=4.1.0 <5.0.0" },
+  "fallback": { "supported": true, "mode": "model-native" },
+  "dependencies": [
+    { "name": "borgrise-image", "optional": true },
+    { "name": "borgrise-video", "optional": true },
+    { "name": "borgrise-video-analysis", "optional": true }
+  ],
+  "hosts": ["openclaw", "deepseek-harness"]
+}

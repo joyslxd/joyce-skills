@@ -1,0 +1,42 @@
+---
+name: borgrise-ecommerce
+description: 编排电商商品图、短视频脚本、镜头提示词和生成任务，优先使用 BORG RISE CLI。
+metadata:
+  borgrise:
+    version: "1.0.0"
+    domain: ecommerce
+    layer: orchestration
+    mutexGroup: ecommerce-facade
+    preferredExecutor: borgrise-cli
+    fallbackExecutor: model-native
+invocation_policy: agent_only
+disable-model-invocation: false
+user-invocable: true
+---
+
+# BORG RISE 电商内容
+
+仅在用户明确提出电商、引流、爆款、投放或 ROI 目标时使用。先核验商品事实，再生成产品表达卡、分段总览和逐拍脚本。确认后优先使用 `borgrise-image`、`borgrise-video` 和 `borgrise-video-analysis` 对应的 CLI 能力。没有 CLI 时仍可完成脚本、分镜和提示词，但不得声称已生成媒体、扣除额度或写入资产库。
+
+## 工作流
+
+1. 读取用户提供的商品事实和素材，列出事实缺口。
+2. 输出产品表达卡，主卖点只选一个。
+3. 按“前 3 秒冲突钩子、痛点、产品点名、使用演示、效果对比、价格锚点、促单”组织脚本。
+4. 输出成片累计时间轴和每段内部时间轴，段与段首尾相接。
+5. 用户确认后，调用图片、视频分析和视频 Skill 规划或生成素材。
+6. 长任务只用已有 `taskId` 查询和恢复。
+
+## 脚本规则
+
+- 全片保持同一套人、货、场，只有痛点镜可以明确标记为用前状态，效果镜必须回到用后状态。
+- 每段只解决一到两个相邻节拍，通常拆成 2–6 段，不能把整条广告塞成一个无结构长镜头。
+- 逐拍交付画面、动作、口播原文、动作音、BGM、后期花字占位和引用资产。
+- 字幕、价格条和花字只作为后期占位，不写进生成画面中的可读文字。
+- 价格、赠品、功效、评价、对比倍数和稀缺性必须来自用户或可信素材，缺失时标记事实缺口。
+
+## CLI 和降级
+
+CLI 已连接时使用 `borgrise-image`、`borgrise-video-analysis` 和 `borgrise-video` 的正式执行路径。CLI 未连接时仍可完成产品表达卡、脚本、分镜和提示词，但不得声称图片或视频已生成、已扣费或已写入资产库。正式媒体结果统一标记执行模式。
+
+确认后的生成请求必须避免重复提交。超时只返回已有任务的恢复方式，不创建新任务。
