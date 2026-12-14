@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "source": "gitee",
+  "source": "github",
   "skills": [
     { "name": "borgrise-image", "path": "borgrise-image", "version": "1.0.0" },
     { "name": "borgrise-video", "path": "borgrise-video", "version": "1.0.0" },

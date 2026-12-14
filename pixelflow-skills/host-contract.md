@@ -33,7 +33,7 @@ Skill 或 CLI 结果应尽量包含：
 
 ## OpenClaw
 
-OpenClaw 可以直接从 Gitee 安装 Skill。它可以把 `run_command` 映射到受控 shell Tool，把本地附件通过 `read_file` 交给 Skill。Skill 不要求 OpenClaw 预装 CLI，但需要正式生成、资产同步或任务恢复时应提示用户安装并授权 CLI。
+OpenClaw 可以直接从 GitHub 安装 Skill。它可以把 `run_command` 映射到受控 shell Tool，把本地附件通过 `read_file` 交给 Skill。Skill 不要求 OpenClaw 预装 CLI，但需要正式生成、资产同步或任务恢复时应提示用户安装并授权 CLI。
 
 ## DeepSeek Harness
 

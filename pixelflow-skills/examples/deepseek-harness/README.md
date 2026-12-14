@@ -3,10 +3,10 @@
 DeepSeek Harness 可以把远程 Skill 目录放入自己的 Skill 搜索路径：
 
 ```bash
-git clone https://gitee.com/joycelxd/borgrise-skills.git
+git clone https://github.com/joyslxd/joyce-skills.git
 ```
 
-将 `borgrise-ecommerce` 目录加入 Harness 的 Skill 路径即可。CLI 是推荐执行器，但不是 Skill 加载的前置条件：
+将 `joyce-skills/pixelflow-skills/borgrise-ecommerce` 目录加入 Harness 的 Skill 路径即可。CLI 是推荐执行器，但不是 Skill 加载的前置条件：
 
 ```bash
 npm install -g @borgrise/cli

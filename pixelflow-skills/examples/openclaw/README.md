@@ -3,7 +3,7 @@
 OpenClaw 可以直接从远程 Git 仓库安装 `borgrise-ecommerce`，不要求先安装 CLI：
 
 ```bash
-openclaw skills install https://gitee.com/joycelxd/borgrise-skills.git#master:borgrise-ecommerce
+openclaw skills install https://github.com/joyslxd/joyce-skills.git#main:pixelflow-skills/borgrise-ecommerce
 ```
 
 安装后，Skill 会检查 `borgrise --version` 和 `borgrise status`。没有 CLI 时可以继续完成脚本、分镜和提示词。需要正式图片、视频、资产库或任务恢复时，用户再安装：
