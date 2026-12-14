@@ -37,4 +37,6 @@ user-invocable: true
 
 ## 降级规则
 
+CLI 未安装时，请用户运行 `npm install -g @borgrise-ai/cli@latest`（版本需 >=4.1.0 <5.0.0；不要安装 `@borgrise/cli`，它的版本不满足要求）。`borgrise status` 显示未授权时，再运行 `borgrise install` 完成浏览器授权；已授权时不要重复运行 `install`。
+
 CLI 不可用时可以完成脚本、分镜和提示词。宿主具备原生视频能力时可以继续生成，但必须标注 `executionMode=model-native`，不得声称已扣费、已入库或可用 BORG RISE task 恢复。

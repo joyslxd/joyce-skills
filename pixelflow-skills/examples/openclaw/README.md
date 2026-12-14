@@ -9,7 +9,7 @@ openclaw skills install https://github.com/joyslxd/joyce-skills.git#main:pixelfl
 安装后，Skill 会检查 `borgrise --version` 和 `borgrise status`。没有 CLI 时可以继续完成脚本、分镜和提示词。需要正式图片、视频、资产库或任务恢复时，用户再安装：
 
 ```bash
-npm install -g @borgrise/cli
+npm install -g @borgrise-ai/cli@latest
 borgrise install
 ```
 

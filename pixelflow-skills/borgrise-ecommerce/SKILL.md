@@ -37,6 +37,8 @@ user-invocable: true
 
 ## CLI 和降级
 
+CLI 未安装时，请用户运行 `npm install -g @borgrise-ai/cli@latest`（版本需 >=4.1.0 <5.0.0；不要安装 `@borgrise/cli`，它的版本不满足要求）。`borgrise status` 显示未授权时，再运行 `borgrise install` 完成浏览器授权；已授权时不要重复运行 `install`。
+
 CLI 已连接时使用 `borgrise-image`、`borgrise-video-analysis` 和 `borgrise-video` 的正式执行路径。CLI 未连接时仍可完成产品表达卡、脚本、分镜和提示词，但不得声称图片或视频已生成、已扣费或已写入资产库。正式媒体结果统一标记执行模式。
 
 确认后的生成请求必须避免重复提交。超时只返回已有任务的恢复方式，不创建新任务。

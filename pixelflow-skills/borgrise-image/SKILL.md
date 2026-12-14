@@ -17,7 +17,9 @@ user-invocable: true
 
 ## 执行规则
 
-先检查 `borgrise --version` 和 `borgrise status`。CLI 已连接时优先使用：
+先检查 `borgrise --version` 和 `borgrise status`。CLI 未安装时，请用户运行 `npm install -g @borgrise-ai/cli@latest`（版本需 >=4.1.0 <5.0.0；不要安装 `@borgrise/cli`，它的版本不满足要求）。`borgrise status` 显示未授权时，再运行 `borgrise install` 完成浏览器授权；已授权时不要重复运行 `install`。
+
+CLI 已连接时优先使用：
 
 - 文生图或参考图：`image generate`
 - 局部修改：`image edit`

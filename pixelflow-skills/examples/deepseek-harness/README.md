@@ -9,7 +9,7 @@ git clone https://github.com/joyslxd/joyce-skills.git
 将 `joyce-skills/pixelflow-skills/borgrise-ecommerce` 目录加入 Harness 的 Skill 路径即可。CLI 是推荐执行器，但不是 Skill 加载的前置条件：
 
 ```bash
-npm install -g @borgrise/cli
+npm install -g @borgrise-ai/cli@latest
 borgrise install
 borgrise status
 ```
