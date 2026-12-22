@@ -3,7 +3,7 @@ name: borgrise-ecommerce
 description: 编排电商商品图、短视频脚本、镜头提示词和生成任务，优先使用 BORG RISE CLI。
 metadata:
   borgrise:
-    version: "1.0.0"
+    version: "1.1.0"
     domain: ecommerce
     layer: orchestration
     mutexGroup: ecommerce-facade
@@ -27,11 +27,13 @@ user-invocable: true
 5. 用户确认后，调用图片、视频分析和视频 Skill 规划或生成素材。
 6. 长任务只用已有 `taskId` 查询和恢复。
 
+用户要求“复刻”或“参考”某条视频时，先用 `borgrise-video-analysis` 逐镜头拆解原片，再按 `borgrise-video` 里“复刻带货视频”的规则写分镜、口播和提示词。
+
 ## 脚本规则
 
 - 全片保持同一套人、货、场，只有痛点镜可以明确标记为用前状态，效果镜必须回到用后状态。
 - 每段只解决一到两个相邻节拍，通常拆成 2–6 段，不能把整条广告塞成一个无结构长镜头。
-- 逐拍交付画面、动作、口播原文、动作音、BGM、后期花字占位和引用资产。
+- 逐拍交付画面、动作、口播原文、动作音、BGM、后期花字占位和引用资产。口播由画面里的人物说出，多段之间用同一段参考音色；BGM 在后期统一加。
 - 字幕、价格条和花字只作为后期占位，不写进生成画面中的可读文字。
 - 价格、赠品、功效、评价、对比倍数和稀缺性必须来自用户或可信素材，缺失时标记事实缺口。
 
