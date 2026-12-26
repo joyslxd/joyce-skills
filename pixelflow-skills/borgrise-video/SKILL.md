@@ -3,7 +3,7 @@ name: borgrise-video
 description: 编排 BORG RISE 视频脚本、素材和生成任务；复刻带货视频时保留人货交互、音画一致和统一音色。CLI 不可用时提供模型原生降级。
 metadata:
   borgrise:
-    version: "1.3.0"
+    version: "1.4.0"
     domain: video
     layer: orchestration
     mutexGroup: video-facade
@@ -25,13 +25,65 @@ user-invocable: true
 - 首尾帧生视频：`video first-last`
 - 参考素材视频：`video reference`（参考图 `--image-url`/`--image-file`，参考视频 `--video-url`/`--video-file`，参考音频 `--audio-url`/`--audio-file`，可重复传多个）
 - 本地图片或视频：先使用对应 `upload` 命令
+- 数字人口播（一张人像 + 文案或音频，生成对口型的播报视频）：`digital-human generate`，见下面“数字人”
 
 只用文档里列出的子命令，不要试探。`borgrise` 后面不认识的文字会被当成生图描述直接提交。
+
+## 数字人（CLI 4.1.4 起）
+
+命令可简写为 `borgrise dh ...`。
+
+### 人像资产：让 seedance 认真人质感的脸
+
+真人质感的生成人像（例如 gpt-image-2、image-2.6 出的定妆照）直接传给 seedance，可能会被拒。先注册成虚拟人像资产，再用 `asset://` 引用。
+
+1. **注册**：`digital-human avatar create --name "<资产名，最多 64 字>" --image-url <定妆照 URL> [--description "<简介，最多 300 字>"]`，也可用 `--image-file` 传本地图。
+   - 先加 `--dry-run` 核对。
+   - 注册不扣额度（2026-12 实测）。
+   - 返回里的资产 ID 形如 `asset-2026…`。
+2. **查询**：`digital-human avatar list --type xnszr --page 1 --size 20`。
+   - `--type` 可选 `xnszr`（虚拟人像）、`zrszr`（真人数字人）、`ipsc`、`cxsc`。
+   - `--source` 可选 `upload`、`authorized`、`buy`。
+   - ID 在 `thirdAssetId` 字段。
+   - 买来的人像有使用次数（`remainingUseNum`）。
+3. **取原图**：`digital-human avatar refs --id <thirdAssetId>` 返回注册时用的原图 URL，可重复传多个 `--id`。
+4. **在视频里用**：`video reference --image-url asset://<thirdAssetId>`，和普通参考图一样排在图片1。
+
+注意：
+
+- **只注册生成的虚拟人像**。真人照片（`zrszr`）需要本人活体认证，CLI 不支持；没有肖像授权的真人照片也不能注册成虚拟人像。
+- **同一个角色只注册一次**。全片和后续项目都复用同一个 `thirdAssetId`，不要每段重新注册。
+- 外星人、卡通角色这类非真人形象，一般不用注册，普通图片 URL 就能用。
+
+### 数字人口播视频
+
+适合单人对镜头口播：主播讲解、带货播报。不适合有走位、多人对话、换场景的剧情镜头，剧情镜头仍用 `video reference`。
+
+- **命令**：`digital-human generate "<播报文案>" --image-url <人像 URL> [--audio-url <音频>] [--voice-type <音色>] [--prompt "<动作描述>"] [--fast] --wait`。
+  - 文案和音频至少给一个。给了音频，就按音频对口型，保证和其他段的音色一致。
+  - `--fast` 是快速模式；`--mask-url` 指定局部区域。
+- **计费**：按次计费（`billType` 1）。价格未测，第一次用时在提交前后各跑一次 `status` 看余额差。
+- **历史和清理**：
+  - `digital-human history --page 0 --size 20` 查生成记录。
+  - `digital-human delete --id <记录 ID>` 删除记录。删除不可恢复，要先问用户。
+- 和其他生成命令一样：先 `--dry-run`，只提交一次，超时用 `task status` 查，不重复提交。
 
 ## 选模型
 
 - **先查服务端真实可用的模型**：CLI 4.1.4 起用 `models list --type video`，它直接读服务端模型配置，会列出每个模型的时长、清晰度、画幅和支持的生成方式。旧写法 `model list --type 3` 在 4.1.4 报 `INVALID_MODEL_TYPE`。
-  - 2026-12-26 生产环境的视频模型：seedance-2.0、2.0-fast、2.0-mini、2.5、2.5-flash、2.6（720p–4K，4–30 秒，新上线，价格未测）。
+  - 2026-12-26 生产环境的视频模型（`models list --type video`）：
+
+    | 模型 | 清晰度 | 单段时长 | 生成方式 |
+    | --- | --- | --- | --- |
+    | seedance-2.0 | — | 4–15 秒 | 支持参考音频 |
+    | seedance-2.0-fast、2.0-mini | — | — | 更快或更便宜的 2.0 变体，未实测 |
+    | seedance-2.5 | 480p–4K | 4–30 秒 | 文生、首尾帧、全能参考、编辑视频、延伸视频 |
+    | seedance-2.5-flash | 480p、720p | 4–30 秒 | 同 2.5 |
+    | seedance-2.6 | 720p–4K | 4–30 秒 | 同 2.5；新上线，最低 720p，价格和效果未测 |
+    | minimax-h3-max | — | — | 服务端有配置，`models list` 未列出，未实测 |
+
+  - 所有 2.5/2.6 模型都能上传 MP4、MOV、MP3 作参考，最多 5 张参考图。
+  - “编辑视频”和“延伸视频”是新的生成方式，CLI 4.1.4 还没有对应子命令，不要试探。
   - 新模型第一次用时，先用同一段提示词和已用的模型各出一条，对比画质和扣费再定。
 - **`--dry-run` 不验证模型**：试运行只在本地拼请求，不会告诉你服务端认不认这个模型名。
 - **测试环境和生产环境的模型不一样**：测试环境可能没有最新模型，切换前先查清楚。
@@ -120,6 +172,7 @@ user-invocable: true
 
 - 主角参考图要拍在场景里，和产品同框，手里拿着产品，脸不被遮挡。
 - 这张图作为图片1，产品三视图和外盒图作为后面的参考图。
+- 真人质感的主角图先注册成虚拟人像资产，用 `asset://<thirdAssetId>` 引用，见上面“数字人”。
 - 不要用白底单人头像。人像和产品都是孤立的图时，成片里人、产品、空间容易割裂。
 
 **少换人、少换景**：

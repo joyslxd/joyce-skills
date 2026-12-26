@@ -1,6 +1,6 @@
 # pixelflow-skills
 
-基于 BORG RISE CLI 的电商图片和视频 Skill 包，当前版本 1.3.0（`borgrise-video` 为 1.3.0，另外三个为 1.2.0）。需要 BORG RISE CLI 4.1.4 及以上（`models list` 命令）。
+基于 BORG RISE CLI 的电商图片和视频 Skill 包，当前版本 1.4.0（`borgrise-video` 1.4.0，`borgrise-image` 1.3.0，另外两个 1.2.0）。需要 BORG RISE CLI 4.1.4 及以上（`models list` 命令）。
 
 ## 包含的 Skill
 
@@ -40,6 +40,13 @@ borgrise install
 - 没有 CLI 时，Skill 仍可完成脚本、分镜和提示词，结果标记为 `executionMode=model-native`。
 
 ## 更新记录
+
+**1.4.0（2026-12）**：同步 CLI 4.1.4 的新模型和数字人命令。
+
+- `borgrise-video`（1.4.0）：
+  - 新增“数字人”：`digital-human avatar create/list/refs` 注册和查询虚拟人像资产，视频里用 `asset://` 引用；`digital-human generate` 生成单人对口型口播视频；history/delete 管理记录。
+  - 选模型：列出 seedance-2.0/2.0-fast/2.0-mini/2.5/2.5-flash/2.6 的清晰度、时长和生成方式；2.6 新上线未实测；“编辑视频”“延伸视频”暂无 CLI 子命令。
+- `borgrise-image`（1.3.0）：列出当前图片模型（image-2.5/2.6 flare/sunburst、seedream-5.5、Nanobanana-3）和尺寸；旧对比表标为已下线的参照；真人人像要注册成虚拟人像资产再进视频。
 
 **1.3.0（2026-12）**：根据一条 4 分钟央广外星人广告的复刻实践更新，并适配 CLI 4.1.4。
 
