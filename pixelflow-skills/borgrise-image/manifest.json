@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "borgrise-image",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "domain": "image",
   "layer": "method",
   "cli": { "preferred": true, "range": ">=4.1.0 <5.0.0" },
