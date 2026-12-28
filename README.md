@@ -1,8 +1,8 @@
 # Joyce's AI Skill Hub
 
-抖音「迪夏吖」沉淀与开源的 AI Agent Skill 集合，覆盖办公、电商与广告内容生产等真实工作流。
+Joyce 沉淀与开源的 AI Agent Skill 集合，覆盖办公、电商与广告内容生产等真实工作流。
 
-本仓库由 Joyce（迪夏吖）维护。她有上海交通大学背景，目前在大型科技公司担任 AI 产品经理。这里公开的 Skill，来自可复用的日常工作方法，面向需要把 Agent 接入实际内容生产流程的使用者。
+本仓库由 Joyce 维护。她有上海交通大学背景，目前在大型科技公司担任 AI 产品经理。这里公开的 Skill，来自可复用的日常工作方法，面向需要把 Agent 接入实际内容生产流程的使用者。
 
 当前已发布电商内容 Skill 包 [`pixelflow-skills`](./pixelflow-skills/README.md)（v1.4.0）。办公与广告方向的 Skill 将按同一仓库结构陆续补充。
 
@@ -80,7 +80,6 @@ borgrise install
 
 - GitHub 主页：[https://github.com/joyslxd](https://github.com/joyslxd)
 - PixelFlow 基础设施：[https://github.com/joyslxd/pixelflow](https://github.com/joyslxd/pixelflow)
-- 抖音「迪夏吖」（抖音号 `36737670725`）：发布 Skill 使用演示与视频讲解
 
 ## 许可证
 
