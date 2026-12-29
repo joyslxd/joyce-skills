@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "borgrise-ecommerce",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "domain": "ecommerce",
   "layer": "orchestration",
   "mutexGroup": "ecommerce-facade",
