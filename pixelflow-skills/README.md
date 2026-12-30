@@ -1,6 +1,6 @@
 # pixelflow-skills
 
-基于 BORG RISE CLI 的电商图片和视频 Skill 包，当前版本 1.5.0（`borgrise-video` 1.5.0，`borgrise-image` 1.4.0，`borgrise-ecommerce` 1.3.0，`borgrise-video-analysis` 1.2.0）。需要 BORG RISE CLI 4.1.4 及以上（`models list` 命令）。
+基于 BORG RISE CLI 的电商图片和视频 Skill 包，当前版本 1.6.0（`borgrise-video` 1.6.0，`borgrise-image` 1.5.0，`borgrise-ecommerce` 1.4.0，`borgrise-video-analysis` 1.2.0）。需要 BORG RISE CLI 4.1.4 及以上（`models list` 命令）。
 
 ## 包含的 Skill
 
@@ -40,6 +40,16 @@ borgrise install
 - 没有 CLI 时，Skill 仍可完成脚本、分镜和提示词，结果标记为 `executionMode=model-native`。
 
 ## 更新记录
+
+**1.6.0（2026-12）**：根据同一条外星人广告第二版的业务方反馈更新。意见是对话正反打没问题，但叙事画面（穿越、坠落、细胞变化、峡谷）背景全是死的，飞起来的人像贴图。按新写法重做后，画面运动量提高到原来的约 2.8 倍。
+
+- `borgrise-video`（1.6.0）：
+  - 新增“叙事镜头”：每个叙事镜头写成一个连续镜头，分四栏（镜头运动、前景层、中景层、背景层）；叙事镜头不传整张关键帧；单独生成后按帧替换回原段，有台词时保留原音轨。
+  - 列出常见问题：落地后光脚、全息投影上出现数字、长台词顺序乱、参考图被审核拦截。
+  - 新增运动量检查：算上半屏的逐帧平均差。
+  - 关键帧只适合对话镜头；用户认可过的表情镜头直接按帧换回，不要反复重出。
+- `borgrise-image`（1.5.0）：关键帧只给对话镜头；叙事镜头只出场景质感图；先出各空间的场景图对比色调。
+- `borgrise-ecommerce`（1.4.0）：脚本里分出对话镜头和叙事镜头，叙事镜头按四栏写。
 
 **1.5.0（2026-12）**：根据同一条 4 分钟外星人广告按业务方反馈重做后半段（5 段）的实践更新。业务方的意见是人物和产品不对、段与段衔接生硬、人物位置跳来跳去、画面没有美感，下面的规则逐条对应。
 
