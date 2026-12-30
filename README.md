@@ -4,7 +4,7 @@ Joyce 沉淀与开源的 AI Agent Skill 集合，覆盖办公、电商与广告�
 
 本仓库由 Joyce 维护。她有上海交通大学背景，目前在大型科技公司担任 AI 产品经理。这里公开的 Skill，来自可复用的日常工作方法，面向需要把 Agent 接入实际内容生产流程的使用者。
 
-当前已发布电商内容 Skill 包 [`pixelflow-skills`](./pixelflow-skills/README.md)（v1.6.0）。办公与广告方向的 Skill 将按同一仓库结构陆续补充。
+当前已发布电商内容 Skill 包 [`pixelflow-skills`](./pixelflow-skills/README.md)（v1.7.0）。办公与广告方向的 Skill 将按同一仓库结构陆续补充。
 
 ## 已发布 Skill 目录
 
@@ -12,11 +12,11 @@ Joyce 沉淀与开源的 AI Agent Skill 集合，覆盖办公、电商与广告�
 
 | 名称 | 版本 | 用途 | 文档 |
 | --- | --- | --- | --- |
-| [`pixelflow-skills`](./pixelflow-skills/README.md) | 1.6.0 | 电商图片与视频 Skill 包，包含下列 4 个 Skill，以及宿主接入说明与示例 | [README.md](./pixelflow-skills/README.md) |
-| [`borgrise-ecommerce`](./pixelflow-skills/borgrise-ecommerce/SKILL.md) | 1.4.0 | 电商内容总编排：先定调性、核验商品事实并列出待确认宣称，写产品表达卡、站位与空间表和逐拍脚本（分出对话镜头和叙事镜头），再调用下面三个 Skill | [SKILL.md](./pixelflow-skills/borgrise-ecommerce/SKILL.md) |
-| [`borgrise-video-analysis`](./pixelflow-skills/borgrise-video-analysis/SKILL.md) | 1.2.0 | 分析参考视频：逐镜头拆出人货交互、场景、拍摄质感和口播节奏，列出复刻时保留和替换的内容 | [SKILL.md](./pixelflow-skills/borgrise-video-analysis/SKILL.md) |
-| [`borgrise-video`](./pixelflow-skills/borgrise-video/SKILL.md) | 1.6.0 | 生成视频：选模型、多段连续性（站位空间表、人物与风格锁定、关键帧与交接帧）、叙事镜头四栏写法、按调性控节奏、分段时间码分镜、数字人、出片检查、局部补拍和交付 | [SKILL.md](./pixelflow-skills/borgrise-video/SKILL.md) |
-| [`borgrise-image`](./pixelflow-skills/borgrise-image/SKILL.md) | 1.5.0 | 生成和编辑图片：模型选择、真人质感人像、五格人物三视图、视频关键帧，以及包装文字准确的产品静帧与产品三视图 | [SKILL.md](./pixelflow-skills/borgrise-image/SKILL.md) |
+| [`pixelflow-skills`](./pixelflow-skills/README.md) | 1.7.0 | 电商图片与视频 Skill 包，包含下列 4 个 Skill，以及宿主接入说明与示例 | [README.md](./pixelflow-skills/README.md) |
+| [`borgrise-ecommerce`](./pixelflow-skills/borgrise-ecommerce/SKILL.md) | 1.4.1 | 电商内容总编排：先定调性、核验商品事实并列出待确认宣称，写产品表达卡、站位与空间表和逐拍脚本（分出对话镜头和叙事镜头），再调用下面三个 Skill | [SKILL.md](./pixelflow-skills/borgrise-ecommerce/SKILL.md) |
+| [`borgrise-video-analysis`](./pixelflow-skills/borgrise-video-analysis/SKILL.md) | 1.2.1 | 分析参考视频：逐镜头拆出人货交互、场景、拍摄质感和口播节奏，列出复刻时保留和替换的内容 | [SKILL.md](./pixelflow-skills/borgrise-video-analysis/SKILL.md) |
+| [`borgrise-video`](./pixelflow-skills/borgrise-video/SKILL.md) | 1.7.0 | 生成视频（正文加 6 个按需读取的参考文件）：选模型、多段连续性（站位空间表、人物与风格锁定、关键帧与交接帧）、叙事镜头四栏写法、按调性控节奏、分段时间码分镜、数字人、出片检查、局部补拍和交付 | [SKILL.md](./pixelflow-skills/borgrise-video/SKILL.md) |
+| [`borgrise-image`](./pixelflow-skills/borgrise-image/SKILL.md) | 1.5.1 | 生成和编辑图片：模型选择、真人质感人像、五格人物三视图、视频关键帧，以及包装文字准确的产品静帧与产品三视图 | [SKILL.md](./pixelflow-skills/borgrise-image/SKILL.md) |
 
 Skill 版本登记见 [`pixelflow-skills/registry.json`](./pixelflow-skills/registry.json)。
 

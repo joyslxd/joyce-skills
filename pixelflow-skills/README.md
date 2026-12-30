@@ -1,6 +1,6 @@
 # pixelflow-skills
 
-基于 BORG RISE CLI 的电商图片和视频 Skill 包，当前版本 1.6.0（`borgrise-video` 1.6.0，`borgrise-image` 1.5.0，`borgrise-ecommerce` 1.4.0，`borgrise-video-analysis` 1.2.0）。需要 BORG RISE CLI 4.1.4 及以上（`models list` 命令）。
+基于 BORG RISE CLI 的电商图片和视频 Skill 包，当前版本 1.7.0（`borgrise-video` 1.7.0，`borgrise-image` 1.5.1，`borgrise-ecommerce` 1.4.1，`borgrise-video-analysis` 1.2.1）。需要 BORG RISE CLI 4.1.4 及以上（`models list` 命令）。
 
 ## 包含的 Skill
 
@@ -40,6 +40,19 @@ borgrise install
 - 没有 CLI 时，Skill 仍可完成脚本、分镜和提示词，结果标记为 `executionMode=model-native`。
 
 ## 更新记录
+
+**1.7.0（2026-12）**：`borgrise-video` 拆成正文加参考文件，内容不变。正文从 420 行减到约 130 行，只留每次都用得上的规则（编排顺序、选模型摘要、提交和恢复、提示词、镜头调度和节奏、降级），以及一张“什么情况读哪个文件”的索引。其余内容按需读：
+
+| 文件 | 内容 |
+| --- | --- |
+| `references/models.md` | 全部视频模型、时长、清晰度和实测价格 |
+| `references/digital-human.md` | 人像资产注册入库、数字人口播 |
+| `references/multi-segment.md` | 多段连续性：站位表、三视图、关键帧、交接帧、镜像 |
+| `references/narrative-shots.md` | 叙事镜头四栏写法 |
+| `references/replica.md` | 复刻带货视频：画面、口播和音色 |
+| `references/qa-and-delivery.md` | 出片后检查、局部补拍、交付 |
+
+其他三个 Skill 只把指向 `borgrise-video` 章节的引用改成对应的参考文件路径。
 
 **1.6.0（2026-12）**：根据同一条外星人广告第二版的业务方反馈更新。意见是对话正反打没问题，但叙事画面（穿越、坠落、细胞变化、峡谷）背景全是死的，飞起来的人像贴图。按新写法重做后，画面运动量提高到原来的约 2.8 倍。
 

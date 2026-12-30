@@ -3,7 +3,7 @@ name: borgrise-video-analysis
 description: 分析视频并输出结构化内容、镜头和声音信息；用于爆款复刻时，逐镜头拆出人货交互、场景和拍摄质感。CLI 不可用时允许模型原生分析。
 metadata:
   borgrise:
-    version: "1.2.0"
+    version: "1.2.1"
     domain: video-analysis
     layer: method
     preferredExecutor: borgrise-cli
@@ -80,7 +80,7 @@ user-invocable: true
 
 ## 参考视频切片表
 
-复刻时要保留原片运镜，就在拆解后按分段方案列一张切片表，给 `borgrise-video` 的“复刻运镜”直接用：
+复刻时要保留原片运镜，就在拆解后按分段方案列一张切片表，给 `borgrise-video` 的 `references/replica.md`（复刻运镜）直接用：
 
 | 段 | 原片起止 | 对应镜头 | 时长 | 加速倍数 | 要遮的区域 |
 | --- | --- | --- | --- | --- | --- |
